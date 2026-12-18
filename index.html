@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Petualangan Hitung Ceria</title>
+<meta name="claude:search" content="Game berhitung untuk anak usia 5-10 tahun dengan lima dunia petualangan: penjumlahan, pengurangan, perkalian, pembagian, dan pecahan. Setiap dunia punya lima level, bintang, maskot, ilustrasi emoji, efek suara, dan suara pembacaan soal. Mirip Prodigy Math atau Khan Academy Kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff3c9;--card:#fff;--ink:#3b2a1a;--soft:#ffe28a;--c:#43c463;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241d3a;--card:#3a3258;--ink:#fff1d6;--soft:#4b4172}}
+:root[data-theme="dark"]{--bg:#241d3a;--card:#3a3258;--ink:#fff1d6;--soft:#4b4172}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Chalkboard SE","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:14px;min-height:100vh;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 35%,transparent),transparent 45%)}
+h1{font-size:2rem;margin:.2em 0;text-align:center;line-height:1.1}
+h2{margin:.3em 0}
+.sub{text-align:center;margin:0 0 12px;opacity:.85}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid #3a7bff;outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pill{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.mas{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.mas button{font-size:1.8rem;background:var(--card);border-radius:16px;width:54px;height:54px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.mas button.on{background:var(--soft);outline:3px solid var(--c)}
+.worlds{display:grid;gap:12px}
+.w{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px;border-radius:24px;background:var(--card);border-bottom:7px solid var(--wc);box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .12s}
+.w:active{transform:scale(.97)}
+.w .big{font-size:3rem;background:var(--wc);border-radius:20px;width:76px;height:76px;display:grid;place-items:center;flex:none}
+.w b{font-size:1.25rem;display:block}
+.stars{letter-spacing:2px}
+.lv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.lb{background:var(--card);border-radius:24px;padding:16px 8px;text-align:center;border-bottom:7px solid var(--c);box-shadow:0 4px 0 rgba(0,0,0,.12);font-weight:700}
+.lb:disabled{opacity:.45;cursor:not-allowed}
+.lb .n{font-size:2.4rem;display:block}
+.bar{flex:1;height:18px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .4s}
+.mrow{display:flex;align-items:flex-end;gap:10px;margin:6px 0}
+.m{font-size:4.2rem;animation:bob 1.6s ease-in-out infinite}
+.m.cheer{animation:jump .5s 2}
+.bub{background:var(--card);border-radius:20px 20px 20px 4px;padding:10px 14px;font-weight:700;flex:1}
+.q{background:var(--card);border-radius:28px;padding:16px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12);margin-bottom:14px}
+.qt{font-size:2.3rem;font-weight:800;margin:6px 0}
+.vis{font-size:1.7rem;line-height:1.25;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;margin-bottom:6px}
+.vis .grp{background:var(--soft);border-radius:14px;padding:4px 8px}
+.vis .x{opacity:.25;filter:grayscale(1)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o{min-height:78px;font-size:2rem;font-weight:800;background:var(--card);border-radius:22px;border-bottom:7px solid var(--c);box-shadow:0 4px 0 rgba(0,0,0,.12);display:grid;place-items:center}
+.o.ok{background:#5be37d;color:#073b12;animation:jump .5s}
+.o.no{background:#ff8b8b;color:#4a0a0a;animation:shake .4s;opacity:.7}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;margin:0 .15em}
+.fr b{border-bottom:3px solid currentColor;padding:0 .2em}
+.btn{display:block;width:100%;background:var(--c);color:#fff;font-size:1.3rem;font-weight:800;border-radius:22px;padding:14px;margin-top:10px;border-bottom:6px solid rgba(0,0,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.alt{background:var(--card);color:var(--ink);text-shadow:none}
+.res{text-align:center}
+.res .big{font-size:6rem;animation:jump .8s 2}
+.res .st{font-size:3.2rem}
+.cf{position:fixed;top:-40px;font-size:2rem;pointer-events:none;animation:fall 3s linear forwards;z-index:9}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes jump{40%{transform:translateY(-22px) scale(1.1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const W=[
+{id:'add',n:'Hutan Tambah',e:'🌳',c:'#43c463',d:'Penjumlahan'},
+{id:'sub',n:'Laut Kurang',e:'🌊',c:'#3aa0ff',d:'Pengurangan'},
+{id:'mul',n:'Gunung Kali',e:'⛰️',c:'#ff9a3c',d:'Perkalian'},
+{id:'div',n:'Gurun Bagi',e:'🏜️',c:'#e8b923',d:'Pembagian'},
+{id:'frc',n:'Kastil Pecahan',e:'🏰',c:'#c26bff',d:'Pecahan'}];
+const LN=['Mudah','Santai','Seru','Tantangan','Jagoan'];
+const IT=['🍎','🍓','🐟','⭐','🍪','🎈','🐥','🍌'];
+const MAS=['🦊','🐼','🐯','🐸'];
+let S={m:'🦊',p:{}};W.forEach(w=>S.p[w.id]=[0,0,0,0,0]);
+try{const t=JSON.parse(localStorage.getItem('hitung-ceria'));if(t&&t.p){S.m=t.m||S.m;W.forEach(w=>{if(t.p[w.id])S.p[w.id]=t.p[w.id]})}}catch(e){}
+const save=()=>{try{localStorage.setItem('hitung-ceria',JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Suara */
+let AC,mute=false;
+function tone(f,t,d,type='sine',v=.15){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const sfx={
+tap(){tone(660,0,.08,'square',.05)},
+ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.25,'triangle'))},
+no(){tone(220,0,.2,'sawtooth',.07);tone(165,.12,.3,'sawtooth',.07)},
+win(){[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.3,'triangle'))}};
+function say(t){if(mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.9;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+
+/* Visual */
+const fr=(n,d)=>`<span class="fr"><b>${n}</b><span>${d}</span></span>`;
+const fmt=s=>String(s).includes('/')?fr(...String(s).split('/')):s;
+function pie(n,d,col){let s=`<svg viewBox="-52 -52 104 104" width="104" height="104" aria-hidden="true">`;
+for(let i=0;i<d;i++){const a=i/d*6.2832-1.5708,b=(i+1)/d*6.2832-1.5708;
+s+=`<path d="M0 0L${(48*Math.cos(a)).toFixed(2)} ${(48*Math.sin(a)).toFixed(2)}A48 48 0 0 1 ${(48*Math.cos(b)).toFixed(2)} ${(48*Math.sin(b)).toFixed(2)}Z" fill="${i<n?col:'#fff'}" stroke="#7a4a2a" stroke-width="2.5"/>`}
+return s+'</svg>'}
+const pile=(e,n,x=0)=>Array.from({length:n},(_,i)=>`<span class="${i>=n-x?'x':''}">${e}</span>`).join('');
+
+/* Soal */
+function numOpts(a){const s=new Set([a]),c=shuf([a+1,a-1,a+2,a-2,a+10,a-10,a*2,a+3]);
+for(const x of c)if(x>=0&&s.size<4)s.add(x);let i=4;while(s.size<4)s.add(a+i++);return shuf([...s].map(String))}
+function frOpts(n,d){const c=[[n-1,d],[n+1,d],[n+2,d],[n,d+1],[n,d+2],[n+1,d+1]].filter(([a,b])=>a>=1&&a<=b&&a/b!==n/d);
+const s=new Set([n+'/'+d]);for(const [a,b] of shuf(c)){if(s.size<4)s.add(a+'/'+b)}return shuf([...s])}
+const MAXV=[5,10,20,50,100];
+function qAdd(l){const m=MAXV[l-1],a=rnd(1,m-1),b=rnd(1,m-a),e=pick(IT);
+return{t:`${a} + ${b} = ?`,s:`${a} tambah ${b} sama dengan berapa?`,v:m<=10?`<span class="grp">${pile(e,a)}</span><b>+</b><span class="grp">${pile(e,b)}</span>`:'',a:String(a+b),o:numOpts(a+b)}}
+function qSub(l){const m=MAXV[l-1],a=rnd(2,m),b=rnd(1,a-1),e=pick(IT);
+return{t:`${a} − ${b} = ?`,s:`${a} kurang ${b} sama dengan berapa?`,v:a<=10?`<span class="grp">${pile(e,a,b)}</span>`:'',a:String(a-b),o:numOpts(a-b)}}
+const MP=[[2],[2,5],[3,4],[2,3,4,5,6],[6,7,8,9,10]];
+function qMul(l){const a=pick(MP[l-1]),b=rnd(1,l<3?5:10),e=pick(IT);
+return{t:`${a} × ${b} = ?`,s:`${a} kali ${b} sama dengan berapa?`,v:a*b<=30?Array.from({length:b},()=>`<span class="grp">${pile(e,a)}</span>`).join(''):'',a:String(a*b),o:numOpts(a*b)}}
+function qDiv(l){const d=pick(MP[l-1]),q=rnd(1,l<3?5:10),a=d*q,e=pick(IT);
+return{t:`${a} ÷ ${d} = ?`,s:`${a} dibagi ${d} sama dengan berapa?`,v:a<=20?`<span class="grp">${pile(e,a)}</span>`:'',a:String(q),o:numOpts(q)}}
+function qFrc(l){
+if(l==5){const d=pick([2,3,4,5]),k=rnd(2,6),e=pick(IT);
+return{t:`${fr(1,d)} dari ${d*k} = ?`,s:`satu per ${d} dari ${d*k} sama dengan berapa?`,v:`<span class="grp">${pile(e,d*k)}</span>`,a:String(k),o:numOpts(k)}}
+if(l==4){const d=rnd(4,8),n1=rnd(1,d-2),n2=rnd(1,d-1-n1),col='#ff7a59';
+return{t:`${fr(n1,d)} + ${fr(n2,d)} = ?`,s:`${n1} per ${d} tambah ${n2} per ${d} sama dengan berapa?`,v:`${pie(n1,d,col)}<b>+</b>${pie(n2,d,'#4aa8ff')}`,a:`${n1+n2}/${d}`,o:frOpts(n1+n2,d)}}
+const d=pick(l==1?[2,3,4]:l==2?[2,3,4,5,6]:[4,5,6,7,8]),n=rnd(1,d-1);
+return{t:'Bagian berwarna = ?',s:'Pecahan berapa bagian yang berwarna?',v:pie(n,d,'#ff7a59'),a:`${n}/${d}`,o:frOpts(n,d)}}
+const GEN={add:qAdd,sub:qSub,mul:qMul,div:qDiv,frc:qFrc};
+
+/* Layar */
+let G={};
+const stars=n=>'⭐'.repeat(n)+'☆'.repeat(Math.max(0,3-n));
+const tot=()=>W.reduce((s,w)=>s+S.p[w.id].reduce((a,b)=>a+b,0),0);
+const snd=()=>`<button class="pill" onclick="mute=!mute;if(mute)speechSynthesis&&speechSynthesis.cancel();this.textContent=mute?'🔇':'🔊'" aria-label="Suara">${mute?'🔇':'🔊'}</button>`;
+function home(){document.documentElement.style.setProperty('--c','#ffb020');
+$.style.setProperty('--c','#ffb020');
+$.innerHTML=`<div class="top"><span class="pill">⭐ ${tot()} / 75</span><span style="flex:1"></span>${snd()}</div>
+<h1>Petualangan Hitung Ceria</h1><p class="sub">Pilih temanmu, lalu pilih dunia!</p>
+<div class="mas">${MAS.map(m=>`<button class="${m==S.m?'on':''}" onclick="S.m='${m}';save();sfx.tap();home()" aria-label="Pilih ${m}">${m}</button>`).join('')}</div>
+<div class="worlds">${W.map(w=>`<button class="w" style="--wc:${w.c}" onclick="sfx.tap();world('${w.id}')"><span class="big">${w.e}</span><span><b>${w.n}</b>${w.d}<br><span class="stars">${stars(0).replace(/☆/g,'')}${S.p[w.id].reduce((a,b)=>a+b,0)} / 15</span></span></button>`).join('')}</div>`}
+function world(id){const w=W.find(x=>x.id==id),p=S.p[id];$.style.setProperty('--c',w.c);
+$.innerHTML=`<div class="top"><button class="pill" onclick="sfx.tap();home()">⬅ Peta</button><span style="flex:1"></span>${snd()}</div>
+<h1>${w.e} ${w.n}</h1><p class="sub">Selesaikan level untuk membuka level berikutnya</p>
+<div class="lv">${p.map((s,i)=>{const open=i==0||p[i-1]>0;return`<button class="lb" ${open?'':'disabled'} onclick="start('${id}',${i+1})"><span class="n">${open?i+1:'🔒'}</span>${LN[i]}<br><span class="stars">${stars(s)}</span></button>`}).join('')}</div>`}
+function start(id,l){sfx.tap();G={w:W.find(x=>x.id==id),l,i:0,wq:0,q:Array.from({length:5},()=>GEN[id](l)),bad:false};$.style.setProperty('--c',G.w.c);ask()}
+function ask(){const q=G.q[G.i];G.bad=false;
+$.innerHTML=`<div class="top"><button class="pill" onclick="sfx.tap();world('${G.w.id}')" aria-label="Kembali">✖</button><div class="bar"><i style="width:${G.i/5*100}%"></i></div>${snd()}</div>
+<div class="mrow"><span class="m" id="mm">${S.m}</span><div class="bub" id="bb">Soal ${G.i+1} dari 5. Kamu pasti bisa!</div></div>
+<div class="q"><div class="vis">${q.v}</div><div class="qt">${q.t}</div><button class="pill" onclick="say(G.q[G.i].s)">🔊 Dengarkan</button></div>
+<div class="opts">${q.o.map(o=>`<button class="o" data-v="${o}" onclick="pickA(this)">${fmt(o)}</button>`).join('')}</div>`;
+setTimeout(()=>say(q.s),300)}
+function pickA(b){const q=G.q[G.i],bb=document.getElementById('bb'),mm=document.getElementById('mm');
+if(b.dataset.v==q.a){sfx.ok();b.classList.add('ok');mm.classList.add('cheer');bb.textContent=pick(['Hebat sekali!','Pintar! 🎉','Benar! Kamu keren!','Yeay, tepat!']);
+document.querySelectorAll('.o').forEach(x=>x.disabled=true);
+setTimeout(()=>{G.i++;G.i<5?ask():done()},1100)}
+else{sfx.no();b.classList.add('no');b.disabled=true;if(!G.bad){G.bad=true;G.wq++}bb.textContent=pick(['Hampir! Coba lagi ya.','Tidak apa-apa, ayo coba lagi!','Pikir pelan-pelan, kamu bisa!'])}}
+function done(){const s=G.wq==0?3:G.wq<=2?2:1,p=S.p[G.w.id];if(s>p[G.l-1])p[G.l-1]=s;save();sfx.win();
+const msg=s==3?'Sempurna! Kamu jagoan!':s==2?'Bagus sekali!':'Terus berlatih ya!';
+setTimeout(()=>say(msg),700);
+$.innerHTML=`<div class="res"><div class="big">${S.m}</div><h1>${msg}</h1><div class="st">${stars(s)}</div><p class="sub">${G.w.n} · Level ${G.l}</p>
+${G.l<5?`<button class="btn" onclick="start('${G.w.id}',${G.l+1})">Level berikutnya ▶</button>`:''}
+<button class="btn alt" onclick="start('${G.w.id}',${G.l})">Main lagi 🔄</button>
+<button class="btn alt" onclick="sfx.tap();home()">Kembali ke peta 🗺️</button></div>`;
+if(s>1||G.l==5)for(let i=0;i<30;i++){const c=document.createElement('span');c.className='cf';c.textContent=pick(['🎉','⭐','🎈','✨','🌟']);c.style.left=rnd(0,95)+'vw';c.style.animationDelay=(i*.08)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+home();
+</script></body></html>
